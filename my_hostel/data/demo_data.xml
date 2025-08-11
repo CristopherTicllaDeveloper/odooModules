@@ -1,0 +1,5 @@
+<odoo>
+    <record id="room_category_single" model="hostel.category">
+        <field name="name">Single Room</field>
+    </record>
+</odoo>

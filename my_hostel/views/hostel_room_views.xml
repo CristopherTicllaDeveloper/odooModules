@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista List de Room -->
+        <record id="view_hostel_room_list" model="ir.ui.view">
+            <field name="name">hostel.room.list</field>
+            <field name="model">hostel.room</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="remarks"/>
+                    <field name="previous_room_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Form de Room -->
+        <record id="view_hostel_room_form" model="ir.ui.view">
+            <field name="name">hostel.room.form</field>
+            <field name="model">hostel.room</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <field name="state" widget="statusbar" nolabel="1"/>                        
+                    </group>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="remarks"/>room_no                            
+                            <field name="room_no"/>
+                            <field name="previous_room_id"/>
+                            <field name="room_category_id"/>
+                            <field name="hostel_id"/>
+                        </group>
+                        <group>
+                            <button name="action_remove_room_members"
+                                    string="Remove Room Members"
+                                    type="object"
+                                    class="btn-primary"/>
+
+                            <button name="action_category_with_amount"
+                                    string="Log Category With Amount"
+                                    type="object"
+                                    class="btn-primary"/>                      
+                        </group>
+                        <notebook>
+                            <page string="Estudiantes">
+                                <field name="student_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="gender"/>
+                                        <field name="hostel_id"/>
+                                        <field name="room_id"/>
+                                        <field name="status"/>
+                                        <field name="active"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Auditoría">
+                            
+                                <group>
+                                    <field name="create_date" string="Fecha de Registro"/>
+                                    <field name="create_uid" string="Creado por"/>
+                                    <field name="write_date" string="Última Modificación"/>
+                                    <field name="write_uid" string="Modificado por"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

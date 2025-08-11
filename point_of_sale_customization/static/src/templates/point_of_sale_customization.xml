@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="pos_custom.ControlButtons"
+       t-inherit="point_of_sale.ControlButtons"
+       t-inherit-mode="extension"
+       owl="1">
+        <xpath expr="//SelectPartnerButton" position="after">
+            <button t-att-class="buttonClass" class="control-button" t-on-click="onClickMiBoton">
+                Descuento 5%
+            </button>
+        </xpath>
+    </t>
+</templates>

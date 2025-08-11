@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista Lista de Categorías de Hostales -->
+        <record id="view_hostel_category_list" model="ir.ui.view">
+            <field name="name">hostel.category.list</field>
+            <field name="model">hostel.category</field>
+            <field name="arch" type="xml">
+                <list string="Categorías de Hostales">
+                    <field name="name"/>
+                    <field name="parent_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Formulario de Categorías de Hostales -->
+        <record id="view_hostel_category_form" model="ir.ui.view">
+            <field name="name">hostel.category.form</field>
+            <field name="model">hostel.category</field>
+            <field name="arch" type="xml">
+                <form string="Categoría de Hostal">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <notebook>
+                            <page string="Subcategorías">
+                                <field name="child_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="parent_id"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

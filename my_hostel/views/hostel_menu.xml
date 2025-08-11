@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ===================== ACCIONES ===================== -->
+
+        <!-- Hoteles-->
+        <record id="action_hostel" model="ir.actions.act_window">
+            <field name="name">Lista de Hostales</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.hostel</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_hostel" model="ir.actions.act_window">
+            <field name="name">Crear Hostal</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.hostel</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Reservacion-->
+        <record id="action_reservation_list" model="ir.actions.act_window">
+            <field name="name">Lista de Reservas</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.reservation</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_reservation" model="ir.actions.act_window">
+            <field name="name">Crear Reserva</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.reservation</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Categoria-->
+        <record id="action_category_list" model="ir.actions.act_window">
+            <field name="name">Lista de Categorias</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.category</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_category" model="ir.actions.act_window">
+            <field name="name">Crear Categoria</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.category</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Habitaciones-->
+        <record id="action_room_list" model="ir.actions.act_window">
+            <field name="name">Lista de Habitaciones</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.room</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_room" model="ir.actions.act_window">
+            <field name="name">Crear Habitacion</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.room</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Estudiantes-->
+        <record id="action_students_list" model="ir.actions.act_window">
+            <field name="name">Lista de Estudiantes</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.student</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_students" model="ir.actions.act_window">
+            <field name="name">Crear Estudiante</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">hostel.student</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- Tours-->
+        <record id="action_tours" model="ir.actions.act_window">
+            <field name="name">Lista de Tours</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">tour.tour</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record id="action_create_tours" model="ir.actions.act_window">
+            <field name="name">Crear Hostal</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">tour.tour</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+
+        <!-- ===================== MENÚS ===================== -->
+
+        <!-- Menú Principal Hoteles-->
+        <menuitem id="menu_hostel_root" 
+                  name="Hostales" 
+                  sequence="10"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        <!-- Menú Principal Tours-->
+        <menuitem id="menu_tours_root" 
+                  name="Tours" 
+                  sequence="20"
+                  action="action_tours"
+                  groups="my_hostel.group_tours_user,my_hostel.group_tours_manager"/>
+
+
+        <!-- Submenú Hostales -->
+        <menuitem id="menu_hostel_submenu" 
+                  name="Hostales" 
+                  parent="menu_hostel_root" 
+                  sequence="10"/>
+        
+        <menuitem id="menu_hostel_list" 
+                  name="Ver Lista" 
+                  parent="menu_hostel_submenu" 
+                  action="action_hostel" 
+                  sequence="1"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+        
+        <menuitem id="menu_hostel_create" 
+                  name="Crear Hostal" 
+                  parent="menu_hostel_submenu" 
+                  action="action_create_hostel" 
+                  sequence="2"
+                  groups="my_hostel.group_hostel_manager"/>
+
+
+        <!-- Submenú Reservas -->
+        <menuitem id="menu_reservation_submenu" 
+                  name="Reservas" 
+                  parent="menu_hostel_root" 
+                  sequence="20"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        
+        <menuitem id="menu_reservation_list" 
+                  name="Ver Lista" 
+                  parent="menu_reservation_submenu" 
+                  action="action_reservation_list" 
+                  sequence="1"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        <menuitem id="menu_reservation_create" 
+                  name="Crear Reserva" 
+                  parent="menu_reservation_submenu" 
+                  action="action_create_reservation" 
+                  sequence="2"
+                  groups="my_hostel.group_hostel_manager"/>
+
+        <!-- Submenú Categorias -->
+        <menuitem id="menu_category_submenu" 
+                  name="Categorias" 
+                  parent="menu_hostel_root" 
+                  sequence="30"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        
+        <menuitem id="menu_category_list" 
+                  name="Ver Lista" 
+                  parent="menu_category_submenu" 
+                  action="action_category_list" 
+                  sequence="1"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        <menuitem id="menu_category_create" 
+                  name="Crear Categoria" 
+                  parent="menu_category_submenu" 
+                  action="action_create_category" 
+                  sequence="2"
+                  groups="my_hostel.group_hostel_manager"/>
+
+        <!-- Submenú Habitaciones -->
+        <menuitem id="menu_room_submenu" 
+                  name="Habitaciones" 
+                  parent="menu_hostel_root" 
+                  sequence="40"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        
+        <menuitem id="menu_room_list" 
+                  name="Ver Lista" 
+                  parent="menu_room_submenu" 
+                  action="action_room_list" 
+                  sequence="1"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        <menuitem id="menu_room_create" 
+                  name="Crear Categoria" 
+                  parent="menu_room_submenu" 
+                  action="action_create_room" 
+                  sequence="2"
+                  groups="my_hostel.group_hostel_manager"/>
+
+        <!-- Submenú Estudiantes -->
+        <menuitem id="menu_student_submenu" 
+                  name="Estudiantes" 
+                  parent="menu_hostel_root" 
+                  sequence="50"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        
+        <menuitem id="menu_student_list" 
+                  name="Ver Lista" 
+                  parent="menu_student_submenu" 
+                  action="action_students_list" 
+                  sequence="1"
+                  groups="my_hostel.group_hostel_user,my_hostel.group_hostel_manager"/>
+
+        <menuitem id="menu_student_create" 
+                  name="Crear Estudiante" 
+                  parent="menu_student_submenu" 
+                  action="action_create_students" 
+                  sequence="2"
+                  groups="my_hostel.group_hostel_manager"/>
+    </data>
+</odoo>

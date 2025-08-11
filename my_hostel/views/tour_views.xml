@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vista List de Tours -->
+        <record id="view_tour_list" model="ir.ui.view">
+            <field name="name">tour.tour.list</field>
+            <field name="model">tour.tour</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="fecha_inicio"/>
+                    <field name="fecha_fin"/>
+                    <field name="precio_estimado"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Vista Form de Tours -->
+        <record id="view_tour_form" model="ir.ui.view">
+            <field name="name">tour.tour.form</field>
+            <field name="model">tour.tour</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="descripcion"/>
+                            <field name="fecha_inicio"/>
+                            <field name="fecha_fin"/>
+                            <field name="precio_estimado"/>
+                            <field name="hotel_ids" widget="many2many_tags"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Auditoría">
+                                <group>
+                                    <field name="create_date" string="Fecha de Registro" readonly="1"/>
+                                    <field name="create_uid" string="Creado por" readonly="1"/>
+                                    <field name="write_date" string="Última Modificación" readonly="1"/>
+                                    <field name="write_uid" string="Modificado por" readonly="1"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

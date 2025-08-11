@@ -1,0 +1,37 @@
+<odoo>
+
+    <!-- Hotel -->
+  <record id="module_category_hostel" model="ir.module.category">
+    <field name="name">Gestión de Hostales</field>
+    <field name="sequence">31</field>
+  </record>
+
+  <record id="group_hostel_manager" model="res.groups">
+    <field name="name">Administrador de Hostales</field>
+    <field name="category_id" ref="module_category_hostel"/>
+    <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+  </record>
+
+  <record id="group_hostel_user" model="res.groups">
+    <field name="name">Usuario de Hostales</field>
+    <field name="category_id" ref="module_category_hostel"/>
+  </record>
+
+  <!-- Tours -->
+  <record id="module_category_tours" model="ir.module.category">
+    <field name="name">Gestión de Tours</field>
+    <field name="sequence">31</field>
+  </record>
+
+  <record id="group_tours_manager" model="res.groups">
+    <field name="name">Administrador de Tours</field>
+    <field name="category_id" ref="module_category_tours"/>
+    <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+  </record>
+
+  <record id="group_tours_user" model="res.groups">
+    <field name="name">Usuario de Tours</field>
+    <field name="category_id" ref="module_category_tours"/>
+  </record>
+  
+</odoo>
